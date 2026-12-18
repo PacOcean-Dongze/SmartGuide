@@ -1,0 +1,1364 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>智查助手 · 本地操作手册</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #fbfcfd;
+        color: #1b2937;
+        font:
+          14px/1.6 "Microsoft YaHei UI",
+          "Microsoft YaHei",
+          sans-serif;
+        --green: #087961;
+        --line: #e2e8e9;
+        --soft: #e7f5ef;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      a,
+      select {
+        cursor: pointer;
+      }
+      button,
+      a {
+        background: none;
+        border: 0;
+        text-decoration: none;
+        padding: 0;
+        transition: 0.15s;
+      }
+      a,
+      .link {
+        color: var(--green);
+      }
+      button:hover,
+      a:hover {
+        color: var(--green);
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid #37af91;
+      }
+      svg {
+        vertical-align: middle;
+        flex-shrink: 0;
+      }
+      button,
+      .row,
+      .btn,
+      .brand,
+      .nav,
+      .center {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .between {
+        justify-content: space-between;
+      }
+      .muted,
+      small {
+        color: #73808c;
+        font-size: 13px;
+      }
+      aside {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 236px;
+        border-right: 1px solid var(--line);
+        background: #f3f6f7;
+        padding: 30px 17px 23px;
+        z-index: 2;
+      }
+      .brand {
+        font-size: 21px;
+        font-weight: 700;
+        gap: 11px;
+        margin: 0 10px 35px;
+      }
+      .brand i {
+        display: grid;
+        place-items: center;
+        width: 37px;
+        height: 37px;
+        border-radius: 11px;
+        background: var(--green);
+        color: white;
+      }
+      .nav {
+        padding: 12px 16px;
+        gap: 13px;
+        font-size: 15px;
+        width: 100%;
+        border-radius: 9px;
+        text-align: left;
+        margin: 2px 0;
+        color: #455464;
+      }
+      .nav.active {
+        background: #dcefe8;
+        color: #076b57;
+        font-weight: 600;
+      }
+      .nav:hover {
+        background: #e6efed;
+      }
+      .label {
+        margin: 25px 14px 11px;
+        color: #7b8992;
+        font-size: 12px;
+      }
+      .recent {
+        display: block;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+        padding: 9px 14px;
+        text-align: left;
+        color: #52606e;
+        width: 100%;
+        font-size: 13px;
+      }
+      .foot {
+        margin-top: auto;
+        padding: 17px 10px 0;
+        border-top: 1px solid #dae3e4;
+        font-size: 13px;
+        color: #566775;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #13a17c;
+        box-shadow: 0 0 0 4px #daf1e9;
+        margin: 0 6px;
+      }
+      main {
+        margin-left: 236px;
+      }
+      .wrap {
+        max-width: 1060px;
+        margin: auto;
+        padding: 0 52px 70px;
+      }
+      header {
+        height: 74px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+        padding: 0 4%;
+        background: white;
+      }
+      .btn,
+      .primary {
+        display: inline-flex;
+        justify-content: center;
+        border-radius: 9px;
+        border: 1px solid #d6e0e2;
+        padding: 9px 15px;
+        background: #fff;
+        white-space: nowrap;
+        font-weight: 500;
+      }
+      .btn:hover {
+        border-color: #78b8a9;
+      }
+      .primary {
+        background: var(--green);
+        color: white;
+        border: none;
+        padding: 11px 23px;
+      }
+      .primary:hover {
+        background: #056650;
+        color: #fff;
+      }
+      .hero {
+        position: relative;
+        padding: 68px 0 0;
+      }
+      .art {
+        position: absolute;
+        right: 2%;
+        top: 25px;
+        width: 220px;
+        pointer-events: none;
+      }
+      .hero h1 {
+        font-size: 32px;
+        letter-spacing: 0.6px;
+        margin: 0 0 10px;
+      }
+      .hero p {
+        color: #697886;
+        margin: 0 0 30px;
+        font-size: 15px;
+      }
+      .search {
+        position: relative;
+        background: white;
+        border: 1px solid #bbd6ce;
+        border-radius: 16px;
+        box-shadow:
+          0 6px 20px #233d3510,
+          0 2px 4px #233d3505;
+        padding: 17px 18px 14px;
+      }
+      .search:focus-within {
+        border-color: #57ad97;
+        box-shadow: 0 0 0 3px #bfeee34d;
+      }
+      .query {
+        color: #647884;
+        padding: 5px 3px;
+        gap: 13px;
+      }
+      .query input {
+        width: 100%;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        font-size: 17px;
+        background: transparent;
+        color: #172c33;
+      }
+      .query input::placeholder {
+        color: #8e9aa4;
+      }
+      .search .between {
+        margin-top: 21px;
+      }
+      .scope {
+        color: #52636b;
+        padding: 6px;
+        background: #f4f7f7;
+        border-radius: 7px;
+      }
+      .scope select {
+        background: transparent;
+        border: 0;
+        max-width: 240px;
+        font-size: 13px;
+        outline: none;
+      }
+      .examples {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        margin-top: 19px;
+        font-size: 13px;
+      }
+      .examples button {
+        color: #50636b;
+        border: 1px solid var(--line);
+        background: white;
+        border-radius: 22px;
+        padding: 6px 12px;
+      }
+      .examples button:hover {
+        border-color: #80bbac;
+        color: var(--green);
+      }
+      h2 {
+        font-size: 19px;
+        margin: 0;
+      }
+      h3 {
+        font-size: 16px;
+        margin: 0 0 15px;
+      }
+      .section {
+        margin: 44px 0 17px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .card,
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: white;
+      }
+      .card {
+        padding: 20px;
+        gap: 15px;
+        text-align: left;
+        width: 100%;
+        min-width: 0;
+      }
+      .card:hover {
+        border-color: #9fcec3;
+        box-shadow: 0 4px 12px #162b3710;
+        transform: translateY(-1px);
+      }
+      .card b {
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .card small {
+        display: block;
+        margin-top: 4px;
+      }
+      .tile {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+        background: #e4f5ef;
+        color: #087961;
+      }
+      .blue {
+        background: #eaf1ff;
+        color: #486fb3;
+      }
+      .amber {
+        background: #fff1da;
+        color: #b97418;
+      }
+      .violet {
+        background: #f0edfc;
+        color: #7761b6;
+      }
+      .arr {
+        color: #97a6af;
+        margin-left: auto;
+      }
+      .compact {
+        margin-top: 26px;
+        display: flex;
+        align-items: center;
+        padding: 9px 11px;
+        gap: 10px;
+      }
+      .compact .query {
+        flex: 1;
+        min-width: 0;
+      }
+      .compact .between {
+        margin: 0;
+        gap: 8px;
+      }
+      .compact .scope select {
+        max-width: 140px;
+      }
+      .compact .primary {
+        padding: 9px 18px;
+      }
+      .panel {
+        padding: 25px;
+        margin-top: 18px;
+      }
+      .panel h1 {
+        margin: 3px 0 9px;
+        font-size: 24px;
+      }
+      .panel p {
+        margin: 7px 0;
+      }
+      .crumb {
+        font-size: 13px;
+        color: var(--green);
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 10px 0;
+      }
+      .tag {
+        display: inline-block;
+        color: #117563;
+        background: #e7f6f1;
+        padding: 3px 9px;
+        border-radius: 5px;
+        font-size: 12px;
+      }
+      .step {
+        display: flex;
+        gap: 12px;
+        margin: 0 0 13px;
+        line-height: 1.95;
+        font-size: 15px;
+      }
+      .step i {
+        font-style: normal;
+        flex: none;
+        text-align: center;
+        border-radius: 50%;
+        background: var(--soft);
+        color: var(--green);
+        font-size: 13px;
+        width: 25px;
+        height: 25px;
+        margin-top: 2px;
+      }
+      .warn {
+        margin: 18px 0;
+        background: #fff7e7;
+        color: #86500d;
+        padding: 14px 18px;
+        border-radius: 9px;
+        line-height: 1.9;
+      }
+      .pics {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .pic {
+        border: 1px solid var(--line);
+        padding: 6px;
+        display: block;
+        border-radius: 9px;
+        overflow: hidden;
+      }
+      .pic:hover {
+        border-color: var(--green);
+      }
+      .pic img {
+        width: 100%;
+        height: 123px;
+        object-fit: contain;
+        display: block;
+      }
+      .source {
+        padding: 13px 0;
+        border-top: 1px solid var(--line);
+        overflow-wrap: anywhere;
+      }
+      .source button {
+        text-align: left;
+      }
+      .line {
+        border-top: 1px solid var(--line);
+        margin: 22px 0;
+      }
+      dialog {
+        max-width: min(94vw, 1350px);
+        width: fit-content;
+        border: none;
+        border-radius: 15px;
+        padding: 21px;
+        color: inherit;
+      }
+      dialog::backdrop {
+        background: #14253099;
+      }
+      .zoom {
+        display: block;
+        max-height: 74vh;
+        max-width: 85vw;
+        margin: 16px auto;
+        cursor: zoom-in;
+      }
+      .zoom.full {
+        max-width: none;
+        max-height: none;
+        cursor: zoom-out;
+      }
+      .stack {
+        display: grid;
+        gap: 12px;
+        margin: 15px 0;
+      }
+      input.field,
+      .field {
+        padding: 10px;
+        border: 1px solid #d3dddd;
+        background: #fff;
+        border-radius: 8px;
+        width: 100%;
+      }
+      #toast {
+        position: fixed;
+        bottom: 26px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #1b3640;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 10px;
+        z-index: 6;
+      }
+      .wraptext {
+        overflow-wrap: anywhere;
+        min-width: 0;
+      }
+      .mb {
+        margin-bottom: 13px;
+      }
+      .mobile {
+        display: none;
+      }
+      .empty {
+        text-align: center;
+        padding: 54px 20px;
+      }
+      .empty svg {
+        color: var(--green);
+        margin-bottom: 15px;
+      }
+      .sub {
+        margin: 24px 0 10px;
+      }
+      .off {
+        color: #89939a;
+        background: #eef1f2;
+      }
+      pre {
+        white-space: pre-wrap;
+        max-width: 780px;
+        font: 15px/1.9 inherit;
+      }
+      #history {
+        overflow: auto;
+      }
+      #history:empty {
+        display: none;
+      }
+      .hidden,
+      [hidden] {
+        display: none !important;
+      }
+      .scope select {
+        width: auto;
+        field-sizing: content;
+      }
+      .query input:placeholder-shown + button {
+        visibility: hidden;
+      }
+      @media (max-width: 1020px) {
+        aside {
+          width: 200px;
+          padding: 20px 12px;
+        }
+        main {
+          margin-left: 200px;
+        }
+        .wrap {
+          padding: 0 28px 60px;
+        }
+        .art {
+          width: 180px;
+          top: 58px;
+        }
+        .grid {
+          gap: 10px;
+        }
+        .card {
+          padding: 15px;
+          gap: 9px;
+        }
+        .compact .scope {
+          display: none;
+        }
+      }
+      @media (max-width: 800px) {
+        aside {
+          display: none;
+        }
+        aside.open {
+          display: flex;
+          box-shadow: 0 0 0 100vw #18323845;
+        }
+        .mobile {
+          display: block;
+        }
+        main {
+          margin: 0;
+        }
+        .wrap {
+          padding: 0 17px 50px;
+        }
+        .hero {
+          padding-top: 38px;
+        }
+        .hero h1 {
+          font-size: 26px;
+        }
+        .art {
+          display: none;
+        }
+        .hero p {
+          font-size: 13px;
+          margin-bottom: 19px;
+        }
+        .search {
+          padding: 11px;
+        }
+        .query input {
+          font-size: 15px;
+        }
+        .scope select {
+          max-width: 134px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .panel {
+          padding: 16px;
+        }
+        .pics {
+          grid-template-columns: 1fr 1fr;
+        }
+        .section {
+          margin-top: 28px;
+        }
+        .primary {
+          padding: 9px 13px;
+        }
+        header {
+          height: 62px;
+        }
+        .between {
+          flex-wrap: wrap;
+        }
+        .compact .primary svg {
+          display: none;
+        }
+        .compact .primary {
+          padding: 8px 11px;
+        }
+        .panel h1 {
+          font-size: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <aside id="side">
+      <button class="brand" onclick="home()"><i id="logo"></i>智查助手</button>
+      <div id="nav"></div>
+      <div class="label">最近查询</div>
+      <div id="history"></div>
+      <div class="foot row"><span class="dot"></span>本地知识库已连接</div>
+    </aside>
+    <main>
+      <header>
+        <div class="row">
+          <button class="mobile" onclick="$('side').classList.toggle('open')">
+            ☰</button
+          ><strong id="where">操作查询</strong
+          ><span class="muted" id="stats"></span>
+        </div>
+        <button class="btn" onclick="upload()" id="upload">导入手册</button>
+      </header>
+      <div class="wrap">
+        <div id="hero" class="hero">
+          <svg class="art" viewBox="0 0 240 150" fill="none">
+            <path d="M15 105L145 145 230 97 100 58Z" fill="#e6f3ef" />
+            <path
+              d="M31 91L150 128 214 93 95 59Z"
+              fill="#aadacd"
+              stroke="#4ca590"
+            />
+            <path d="M31 91v12l119 37v-12Z" fill="#68b39e" />
+            <path d="M150 128l64-35v12l-64 35Z" fill="white" stroke="#69ac9c" />
+            <path d="M49 77L154 110 216 77 110 43Z" fill="#2c9b80" />
+            <path d="M49 77v12l105 33v-12Z" fill="#14755f" />
+            <path
+              d="M154 110l62-33v12l-62 33Z"
+              fill="#f8fffd"
+              stroke="#318c75"
+            />
+            <path
+              d="M32 62Q62 39 96 30L149 48Q185 41 211 58L152 92Q119 79 89 83Z"
+              fill="white"
+              stroke="#64b39f"
+              stroke-width="2"
+            />
+            <path
+              d="M32 62v9l57 21 63 10 59-34V58L152 92Q119 79 89 83Z"
+              fill="#d0eee6"
+              stroke="#4c9f8c"
+            />
+            <path
+              d="M89 83l60-35M53 58L86 69M67 51L99 61M81 44L113 54M134 72l25-14M150 76l25-14"
+              stroke="#77b9ab"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <path d="M69 85v18l8-3 7 7V90" fill="#e9b361" />
+            <circle
+              cx="163"
+              cy="41"
+              r="27"
+              fill="#e9faf6"
+              fill-opacity=".9"
+              stroke="#164f50"
+              stroke-width="5"
+            />
+            <path
+              d="M182 61l25 25"
+              stroke="#164f50"
+              stroke-width="9"
+              stroke-linecap="round"
+            />
+            <path
+              d="M148 41l10 10 17-19"
+              stroke="#18a07b"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="4"
+            />
+            <path
+              d="M38 17v18m-9-9h18m160 0v12m-6-6h12"
+              stroke="#73bdac"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+          </svg>
+          <h1>今天想查什么操作？</h1>
+          <p>用自己的话描述问题，查找菜单路径、办理步骤和原始截图。</p>
+        </div>
+        <form class="search" id="form">
+          <div class="query row">
+            <span id="glass"></span
+            ><input
+              id="q"
+              placeholder="描述你要完成的操作…"
+              maxlength="180"
+              aria-label="查询业务操作"
+              autocomplete="off"
+            /><button
+              type="button"
+              onclick="$('q').value='';$('q').focus()"
+              id="clear"
+              aria-label="清空"
+            ></button>
+          </div>
+          <div class="row between">
+            <div class="row scope">
+              <span id="scopeIcon"></span
+              ><select id="scope" aria-label="选择手册"></select>
+            </div>
+            <button class="primary" id="go">查询</button>
+          </div>
+        </form>
+        <div id="view"></div>
+      </div>
+    </main>
+    <dialog id="modal"></dialog>
+    <div hidden id="toast"></div>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        esc = (x) =>
+          String(x ?? "").replace(
+            /[&<>"']/g,
+            (s) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[s],
+          );
+      const paths = {
+        book: "M12 6Q7 2 2 5v15q5-3 10 0 5-3 10 0V5q-5-3-10 1v14",
+        search: "M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0",
+        docs: "M4 4v16M9 4v16M14 5l5 15M3 8h7M3 17h7",
+        star: "M12 3l3 6 6 1-4.5 4.5 1 6L12 18l-5.5 2.5 1-6L3 10l6-1Z",
+        history: "M3 10a9 9 0 1 1 2 8M3 4v6h6M12 7v6l3 2",
+        up: "M12 16V3M7 8l5-5 5 5M4 15v5h16v-5",
+        right: "M9 5l7 7-7 7",
+        arrow: "M4 12h16m-6-6 6 6-6 6",
+        close: "M6 6l12 12M18 6L6 18",
+        swap: "M4 8h16l-4-4M20 16H4l4 4",
+        power: "M12 2v10M7 5a9 9 0 1 0 10 0",
+        id: "M2 5h20v14H2ZM10 10a2 2 0 1 0-4 0 2 2 0 1 0 4 0M5 16q3-5 6 0M14 10h5m-5 4h4",
+        bank: "M2 5h20v14H2ZM2 10h20M6 15h4",
+        warn: "M12 3L2 20h20ZM12 9v4m0 3v.3",
+        file: "M5 3h9l5 5v13H5ZM14 3v6h5M9 13h6m-6 4h6",
+        list: "M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11",
+      };
+      function icon(k, w = 19) {
+        return (
+          '<svg width="' +
+          w +
+          '" height="' +
+          w +
+          '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+          paths[k] +
+          '"/></svg>'
+        );
+      }
+      let docs = [],
+        seq = 0,
+        rec = JSON.parse(localStorage.sg_rec || "[]"),
+        stars = JSON.parse(localStorage.sg_stars || "[]"),
+        timer;
+      async function api(url, data) {
+        let r = await fetch(
+          url,
+          data
+            ? {
+                method: "POST",
+                headers: { "X-Guide": "1" },
+                body: data instanceof File ? data : JSON.stringify(data),
+              }
+            : {},
+        );
+        let a = await r.json();
+        if (!r.ok) throw Error(a.error || "连接失败");
+        return a;
+      }
+      function toast(t) {
+        clearTimeout(timer);
+        $("toast").textContent = t;
+        $("toast").hidden = false;
+        timer = setTimeout(() => ($("toast").hidden = true), 3500);
+      }
+      window.onunhandledrejection = (e) => toast(e.reason.message);
+      function nav(i = 0) {
+        $("side").classList.remove("open");
+        $("nav").innerHTML = [
+          "操作查询",
+          "操作目录",
+          "文档管理",
+          "我的收藏",
+          "查询历史",
+        ]
+          .map(
+            (x, j) =>
+              '<button class="nav ' +
+              (i === j ? "active" : "") +
+              '" onclick="' +
+              ["home()", "catalog()", "library()", "saved()", "historyList()"][
+                j
+              ] +
+              '">' +
+              icon(["search", "list", "docs", "star", "history"][j]) +
+              x +
+              "</button>",
+          )
+          .join("");
+        $("where").textContent = [
+          "操作查询",
+          "操作目录",
+          "文档管理",
+          "我的收藏",
+          "查询历史",
+        ][i];
+        $("history").innerHTML =
+          rec
+            .slice(0, 6)
+            .map(
+              (s, j) =>
+                '<button class="recent" onclick="ask(rec[' +
+                j +
+                '])">' +
+                esc(s) +
+                "</button>",
+            )
+            .join("") || '<div class="recent muted">还没有查询记录</div>';
+      }
+      async function refresh() {
+        let v = $("scope").value;
+        docs = (await api("/status")).docs;
+        let active = docs.filter((d) => d.active);
+        $("stats").textContent = " / " + active.length + " 份手册";
+        $("scope").innerHTML =
+          '<option value="">全部手册</option>' +
+          active
+            .map(
+              (d) =>
+                '<option value="' + d.id + '">' + esc(d.name) + "</option>",
+            )
+            .join("");
+        $("scope").value = active.some((d) => d.id === v) ? v : "";
+      }
+      function layout(i, h = false) {
+        seq++;
+        nav(i);
+        $("hero").hidden = !h;
+        $("form").hidden = i !== 0;
+        $("form").classList.toggle("compact", !h);
+        scrollTo(0, 0);
+      }
+      let examples = [],
+        common = [];
+      async function suggestions() {
+        const rows = await api("/catalog?scope=" + $("scope").value);
+        const seen = new Set();
+        common = rows
+          .filter((r) => !seen.has(r.title) && seen.add(r.title))
+          .slice(0, 6)
+          .map((r, i) => [
+            r.title,
+            r.menu.slice(0, -1).join(" / ") || r.category,
+            ["book", "file", "docs"][i % 3],
+            ["", "blue", "violet"][i % 3],
+          ]);
+        examples = common.slice(0, 3).map((a) => a[0] + "怎么操作？");
+      }
+      async function home() {
+        layout(0, true);
+        let stamp = seq;
+        await suggestions();
+        if (stamp !== seq) return;
+        if (!common.length) {
+          $("view").innerHTML = empty(
+            "导入第一份操作手册",
+            "点击右上角「导入手册」，添加 PDF 或 PPTX。",
+          );
+          return;
+        }
+        $("q").value = "";
+        $("view").innerHTML =
+          '<div class="examples"><span class="muted">试试问</span>' +
+          examples
+            .map(
+              (s, j) =>
+                '<button onclick="ask(examples[' +
+                j +
+                '])" >' +
+                esc(s) +
+                "</button>",
+            )
+            .join("") +
+          '</div><div class="row between section"><h2>手册条目</h2><button class="link" onclick="catalog()">全部目录 ' +
+          icon("arrow", 16) +
+          '</button></div><div class="grid">' +
+          common
+            .map(
+              ([t, sub, k, c], j) =>
+                '<button class="card" onclick="ask(common[' +
+                j +
+                '][0])"><span class="tile ' +
+                c +
+                '">' +
+                icon(k, 23) +
+                "</span><span><b>" +
+                esc(t) +
+                "</b><small>" +
+                esc(sub) +
+                '</small></span><span class="arr">' +
+                icon("right", 17) +
+                "</span></button>",
+            )
+            .join("") +
+          "</div>";
+      }
+      function loc(r) {
+        return (
+          r.kind +
+          " 第 " +
+          r.first +
+          (r.last > r.first ? "–" + r.last : "") +
+          (r.kind === "PDF" ? " 页" : " 张")
+        );
+      }
+      function card(r) {
+        return (
+          '<button class="card" onclick="show(\'' +
+          r.id +
+          '\')"><span class="tile ' +
+          (r.kind === "PDF" ? "" : "amber") +
+          '">' +
+          icon("file") +
+          '</span><span class="wraptext"><b>' +
+          esc(r.title) +
+          "</b><small>" +
+          esc(r.menu.slice(0, -1).join(" / ") || r.category) +
+          " · " +
+          loc(r) +
+          '</small></span><span class="arr">' +
+          icon("right", 16) +
+          "</span></button>"
+        );
+      }
+      function empty(s, msg) {
+        return (
+          '<div class="panel empty">' +
+          icon("book", 30) +
+          "<h2>" +
+          s +
+          '</h2><p class="muted">' +
+          msg +
+          "</p></div>"
+        );
+      }
+      async function ask(q) {
+        if (!q.trim()) return $("q").focus();
+        $("q").value = q;
+        rec = [q, ...rec.filter((x) => x !== q)].slice(0, 30);
+        localStorage.sg_rec = JSON.stringify(rec);
+        layout(0);
+        let v = seq;
+        $("view").innerHTML = '<div class="empty">正在检索手册…</div>';
+        let a = await api("/search", { q, scope: $("scope").value });
+        if (seq !== v) return;
+        if (a.state === "none")
+          $("view").innerHTML =
+            empty(
+              "未找到有可靠依据的操作",
+              "请补充业务对象或菜单名称，也可以切换到其他手册。",
+            ) +
+            '<button class="link sub" onclick="catalog()">浏览操作目录 →</button>';
+        else if (a.state === "clarify")
+          $("view").innerHTML =
+            '<div class="section"><h2>请确认你要办理的业务</h2><p class="muted">找到相近的操作，请按办理目的和菜单入口选择。</p></div><div class="stack">' +
+            a.results.map(card).join("") +
+            "</div>";
+        else detail(a.item, a.results);
+      }
+
+      function file(r, n) {
+        return "/file/" + r.doc + "/" + n;
+      }
+      function source(r, other = false) {
+        return (
+          '<div class="source"><div class="row between"><strong>' +
+          esc(r.title) +
+          '</strong><div class="row">' +
+          (other
+            ? '<button class="link" onclick="show(\'' +
+              r.id +
+              "')\">查看此条</button>"
+            : "") +
+          (r.kind === "PDF"
+            ? '<a target="_blank" href="' +
+              file(r, "source.pdf") +
+              "#page=" +
+              r.first +
+              '">打开原文 ↗</a>'
+            : '<button class="link" onclick="slide(\'' +
+              file(r, r.first + ".txt") +
+              "'," +
+              r.first +
+              ')">查看本页文字</button><a href="' +
+              file(r, "source.pptx") +
+              '">下载原件</a>') +
+          "</div></div><small>" +
+          esc(r.name) +
+          " · " +
+          loc(r) +
+          " " +
+          esc(r.section) +
+          "<br>" +
+          esc(r.version) +
+          "</small></div>"
+        );
+      }
+      let current, related;
+      function detail(r, rels = []) {
+        layout(0);
+        current = r;
+        related = rels;
+        let fav = stars.find((s) => s.id === r.id);
+        $("view").innerHTML =
+          '<div class="panel"><div class="row between"><span class="tag">' +
+          esc(r.category) +
+          '</span><button class="link" onclick="save()">' +
+          icon("star", 17) +
+          (fav ? "取消收藏" : "收藏") +
+          "</button></div><h1>" +
+          esc(r.title) +
+          "</h1><small>" +
+          loc(r) +
+          " · " +
+          esc(r.version) +
+          "</small>" +
+          (r.menu.length
+            ? '<div class="crumb">' +
+              r.menu.map(esc).join(icon("right", 14)) +
+              "</div>"
+            : "") +
+          "<p>" +
+          esc(r.intro) +
+          '</p><div class="line"></div><h3>' +
+          (r.menu.length && r.steps.length > 1 ? "操作说明" : "手册摘录") +
+          "</h3>" +
+          r.steps
+            .map(
+              (s, i) =>
+                '<div class="step"><i>' +
+                (i + 1) +
+                '</i><div class="wraptext">' +
+                esc(s) +
+                "</div></div>",
+            )
+            .join("") +
+          (r.warnings.length
+            ? '<div class="warn"><b>注意事项</b>' +
+              r.warnings.map((s) => "<p>" + esc(s) + "</p>").join("") +
+              "</div>"
+            : "") +
+          (r.images.length
+            ? '<h3 class="sub">原始图示 <small>点击放大</small></h3><div class="pics">' +
+              r.images
+                .map(
+                  (n, i) =>
+                    '<button class="pic" onclick="zoom(' +
+                    i +
+                    ')"><img loading="lazy" alt="原始图示 ' +
+                    (i + 1) +
+                    '" src="' +
+                    file(r, "s" + n) +
+                    '"><small>第 ' +
+                    n.split("-")[0] +
+                    (r.kind === "PDF" ? " 页" : " 张") +
+                    " · 图 " +
+                    (i + 1) +
+                    "</small></button>",
+                )
+                .join("") +
+              "</div>"
+            : "") +
+          '<h3 class="sub">原文出处</h3>' +
+          source(r) +
+          (r.sources.length
+            ? '<p class="muted">其他相关说明单独列出，请核对适用版本。</p>' +
+              r.sources.map((t) => source(t, true)).join("")
+            : "") +
+          "</div>" +
+          (rels.length
+            ? '<h3 class="sub">相关操作</h3><div class="grid">' +
+              rels.map(card).join("") +
+              "</div>"
+            : "");
+      }
+      async function show(id) {
+        let r = await api("/item?id=" + id);
+        detail(r);
+      }
+      function save() {
+        stars = stars.some((r) => r.id === current.id)
+          ? stars.filter((r) => r.id !== current.id)
+          : [
+              {
+                id: current.id,
+                title: current.title,
+                menu: current.menu,
+                category: current.category,
+                kind: current.kind,
+                first: current.first,
+                last: current.last,
+              },
+              ...stars,
+            ];
+        localStorage.sg_stars = JSON.stringify(stars);
+        detail(current, related);
+      }
+      function saved() {
+        layout(3);
+        $("view").innerHTML =
+          '<h2 class="section">我的收藏</h2>' +
+          (stars.length
+            ? '<div class="grid">' + stars.map(card).join("") + "</div>"
+            : empty("还没有收藏", "在教程右上角点击收藏，方便下次查找。"));
+      }
+      function historyList() {
+        layout(4);
+        $("view").innerHTML =
+          '<div class="row between section"><h2>查询历史</h2><button class="link" onclick="clearHistory()">清空历史</button></div><div class="stack">' +
+          rec
+            .map(
+              (r, i) =>
+                '<button class="card" onclick="ask(rec[' +
+                i +
+                '])">' +
+                icon("history") +
+                esc(r) +
+                "</button>",
+            )
+            .join("") +
+          "</div>";
+      }
+      function clearHistory() {
+        if (confirm("清空此浏览器中的查询历史？")) {
+          rec = [];
+          localStorage.sg_rec = "[]";
+          historyList();
+        }
+      }
+      let entries = [];
+      async function catalog(scope = "") {
+        layout(1);
+        let v = seq;
+        entries = await api("/catalog?scope=" + scope);
+        if (seq !== v) return;
+        $("view").innerHTML =
+          '<div class="row between section"><h2>操作目录 · ' +
+          entries.length +
+          '</h2><div class="scope"><select onchange="catalog(this.value)"><option value="">全部手册</option>' +
+          docs
+            .filter((d) => d.active)
+            .map(
+              (d) =>
+                '<option value="' +
+                d.id +
+                '" ' +
+                (scope === d.id ? "selected" : "") +
+                ">" +
+                esc(d.name) +
+                "</option>",
+            )
+            .join("") +
+          '</select></div></div><input class="field" aria-label="筛选目录" placeholder="筛选业务名称或菜单路径" oninput="filterList(this.value)"><div class="grid sub" id="entries"></div>';
+        filterList("");
+      }
+      function filterList(q) {
+        $("entries").innerHTML =
+          entries
+            .filter((r) =>
+              (r.title + r.menu.join(""))
+                .toLowerCase()
+                .includes(q.toLowerCase()),
+            )
+            .map(card)
+            .join("") || "未找到条目";
+      }
+      async function library() {
+        layout(2);
+        await refresh();
+        $("view").innerHTML =
+          '<h2 class="section">文档管理</h2><p class="muted">停用后，该版本将退出网页和 MCP 检索，原件仍保留在本机。</p>' +
+          docs
+            .map(
+              (d) =>
+                '<div class="panel"><div class="row between"><span class="tag ' +
+                (d.active ? "" : "off") +
+                '">' +
+                (d.active ? "已启用" : "已停用") +
+                '</span><button class="link" onclick="toggle(\'' +
+                d.id +
+                "'," +
+                !d.active +
+                ')">' +
+                (d.active ? "停用" : "重新启用") +
+                '</button></div><h3 class="sub wraptext">' +
+                esc(d.name) +
+                "</h3><p>" +
+                esc(d.category) +
+                " · " +
+                esc(d.version) +
+                '</p><div class="row between"><small>' +
+                d.pages +
+                " 页 / 张　" +
+                d.total +
+                " 个条目　图示识别 " +
+                d.ocr +
+                " / " +
+                d.pics +
+                "</small>" +
+                (d.active
+                  ? '<button class="link" onclick="catalog(\'' +
+                    d.id +
+                    "')\">浏览目录 →</button>"
+                  : "") +
+                "</div></div>",
+            )
+            .join("");
+      }
+      async function toggle(id, active) {
+        await api("/toggle", { id, active });
+        await library();
+      }
+      function modal(t, html) {
+        $("modal").innerHTML =
+          '<div class="row between"><h2>' +
+          t +
+          '</h2><button aria-label="关闭" onclick="$(\'modal\').close()">' +
+          icon("close") +
+          "</button></div>" +
+          html;
+        if (!$("modal").open) $("modal").showModal();
+      }
+      function zoom(i) {
+        let r = current,
+          n = r.images[i];
+        modal(
+          "图示 " + (i + 1) + " / " + r.images.length,
+          '<img alt="操作图示" class="zoom" onclick="this.classList.toggle(\'full\')" src="' +
+            file(r, n) +
+            '"><div class="row between"><button class="btn" onclick="zoom(' +
+            ((i + r.images.length - 1) % r.images.length) +
+            ')">上一张</button><small>点击图片切换原始尺寸</small><button class="btn" onclick="zoom(' +
+            ((i + 1) % r.images.length) +
+            ')">下一张</button></div>',
+        );
+      }
+      async function slide(url, n) {
+        modal(
+          "第 " + n + " 张 · 原文提取",
+          "<pre>" + esc(await (await fetch(url)).text()) + "</pre>",
+        );
+      }
+      function upload() {
+        modal(
+          "导入操作手册",
+          '<form class="stack" id="importForm" style="width:min(420px,78vw)"><p class="muted">文件保存在本机。可多选 PDF 和 PPTX，每份不超过 100 MB。</p><input type="file" class="field" required multiple id="files" accept=".pdf,.pptx"><label>所属系统<input class="field" id="cat" maxlength="120" placeholder="例如，办公系统 1.0" required></label><label>版本或发布日期<input class="field" id="ver" maxlength="150" placeholder="未填写时标记为版本待核"></label><button class="primary" id="start">开始解析</button><small id="msg"></small></form>',
+        );
+        $("importForm").onsubmit = async (e) => {
+          e.preventDefault();
+          let files = Array.from($("files").files),
+            cat = $("cat").value,
+            ver = $("ver").value,
+            msg = $("msg"),
+            start = $("start");
+          start.disabled = true;
+          let report = [];
+          for (let [i, f] of files.entries()) {
+            msg.textContent =
+              "正在解析 " + (i + 1) + " / " + files.length + " · " + f.name;
+            try {
+              let a = await api(
+                "/import?" + new URLSearchParams({ name: f.name, cat, ver }),
+                f,
+              );
+              report.push(a.msg);
+            } catch (e) {
+              report.push(e.message);
+            }
+          }
+          start.disabled = false;
+          msg.textContent = report.join(" · ");
+          await library();
+          if ($("modal").open && msg.isConnected) $("modal").close();
+          toast(report.join(" · "));
+        };
+      }
+      $("form").onsubmit = (e) => {
+        e.preventDefault();
+        ask($("q").value);
+      };
+      $("logo").innerHTML = icon("book", 24);
+      $("glass").innerHTML = icon("search", 23);
+      $("go").innerHTML = "查询 " + icon("arrow", 18);
+      $("scopeIcon").innerHTML = icon("docs", 16);
+      $("upload").innerHTML = icon("up", 17) + "导入手册";
+      $("clear").innerHTML = icon("close", 17);
+      $("scope").onchange = () => {
+        if ($("q").value) ask($("q").value);
+        else home();
+      };
+      document.querySelector("main").addEventListener("click", (e) => {
+        if (!e.target.closest(".mobile")) $("side").classList.remove("open");
+      });
+      refresh().then(home);
+    </script>
+  </body>
+</html>
